@@ -72,13 +72,22 @@ def main():
         print("Queue is empty.")
         return
 
-    caption = (
-        f"🔥 [오늘의 핫딜] {next_item['title']}\n\n"
-        f"💰 특가: {next_item['price']} ({next_item.get('discount', '특가')})\n"
-        f"🚚 로켓배송 무료배송\n\n"
-        f"👉 바로 구매하기:\n{next_item['link']}\n\n"
-        f"※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
-    )
+    story = (next_item.get("story") or "").strip()
+    if story:
+        caption = (
+            f"{story}\n\n"
+            f"📌 {next_item['title']}\n"
+            f"지금 {next_item['price']} ({next_item.get('discount', '특가')}) · 로켓배송\n"
+            f"{next_item['link']}\n\n"
+            f"※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+        )
+    else:
+        caption = (
+            f"{next_item['title']}\n"
+            f"지금 {next_item['price']} ({next_item.get('discount', '특가')}) · 로켓배송\n\n"
+            f"{next_item['link']}\n\n"
+            f"※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+        )
     ok, msg = send_telegram_deal(next_item.get("photo", ""), caption)
     print("Telegram post:", ok, msg)
     if not ok:
